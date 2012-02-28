@@ -1,0 +1,25 @@
+This page describes how to release a new version of elephant-bird.
+
+# Merge desired changes to master
+All releases are created off the master branch, so merge any changes and push them to master. When making changes to master its typically better to submit a pull request rather than changing directly since that creates an issue to reference the discussion around the change.
+
+# Create the new release artifacts
+
+* Update the version number in build.xml
+* ant clean test publish
+
+This does a clean build, runs test, and publishes the artifacts to the internal maven repo. The artifacts are not committed yet.
+
+# Update documentation
+Update the following files for each release, as well as anything else users should be aware of if major changes are made.
+
+* Readme.md - update the version number
+* Changes.md - update with specific changes in this release
+
+# Publish the release
+Push the release directly to the master branch. Its alive!
+
+# Tag the release
+Github has a fancy feature that allows users to download a zip file for a given tag. This feature is used to allow users to download the sources for a given release.
+
+TODO: Document how to tag releases (dunno how this works).
