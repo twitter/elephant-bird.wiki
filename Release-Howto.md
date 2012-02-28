@@ -17,7 +17,7 @@ Update the following files for each release, as well as anything else users shou
 * Changes.md - update with specific changes in this release
 
 # Publish the release
-Push the release directly to the master branch. Its alive!
+Push the release as a new branch, and send a pull request to make it live. Unless there's a very good reason someone else should merge the release, just to make sure everything looks good before it goes live.
 
 # Tag the release
 Github has a fancy feature that allows users to download a zip file for a given tag. This feature is used to allow users to download the sources for a given release.
