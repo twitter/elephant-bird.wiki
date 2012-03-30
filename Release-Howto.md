@@ -3,6 +3,10 @@ This page describes how to release a new version of elephant-bird.
 # Merge desired changes to master
 All releases are created off the master branch, so merge any changes and push them to master. When making changes to master its typically better to submit a pull request rather than changing directly since that creates an issue to reference the discussion around the change.
 
+# Update milestone issues
+
+Each issue merged to master should be assigned to the release milestone.
+
 # Create the new release artifacts
 
 * Update the version number in build.xml
