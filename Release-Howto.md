@@ -15,9 +15,9 @@ Each issue merged to master should be assigned to the release milestone.
 This does a clean build, runs test, and publishes the artifacts to the internal maven repo. The artifacts are not committed yet.
 
 # Update documentation
-Update the following files for each release, as well as anything else users should be aware of if major changes are made.
+Update the following files for each release:
 
-* Readme.md - update the version number
+* Readme.md - update documentation for major changes users should be aware of
 * Changes.md - update with specific changes in this release
 
 # Publish the release
