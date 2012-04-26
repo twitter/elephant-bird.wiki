@@ -24,6 +24,9 @@ Update the following files for each release:
 Push the release as a new branch, and send a pull request to make it live. Unless there's a very good reason someone else should merge the release, just to make sure everything looks good before it goes live.
 
 # Tag the release
-Github has a fancy feature that allows users to download a zip file for a given tag. This feature is used to allow users to download the sources for a given release.
+Github has a fancy feature that allows users to download a zip file for a given tag. This feature is used to allow users to download the sources for a given release. To tag release:
 
-TODO: Document how to tag releases (dunno how this works).
+    $ git pull        # make sure you are the the release commit
+    $ git tag -a v2.2.1 -m 'version 2.2.1'
+    $ git tag         # make sure you don't have any of your personal tags
+    $ git push --tags # pushes the tags to origin
