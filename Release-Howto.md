@@ -30,3 +30,9 @@ Github has a fancy feature that allows users to download a zip file for a given 
     $ git tag -a v2.2.1 -m 'version 2.2.1'
     $ git tag         # make sure you don't have any of your personal tags
     $ git push --tags # pushes the tags to origin
+
+# Update the version to SNAPSHOT
+After releasing, bump the version number and add "-SNAPSHOT" so people building from trunk know they're not building an official release.
+
+# Announce the release on the mailing list
+Let people know about the release! Ping elephantbird-dev@googlegroups.com with an announcement about the release so people know to upgrade.
