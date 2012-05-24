@@ -10,7 +10,7 @@ Each issue merged to master should be assigned to the release milestone.
 # Create the new release artifacts
 
 * Update the version number in build.xml
-* ant -Dtest.library.path=PATH_TO_LZO_NATIVE_LIBS clean test publish
+* ant -Dtest.library.path=/path/to/native/lzo/libs clean test publish
 
 This does a clean build, runs test, and publishes the artifacts to the internal maven repo. The artifacts are not committed yet.
 
