@@ -1,38 +1,61 @@
 This page describes how to release a new version of elephant-bird.
 
 # Merge desired changes to master
+
 All releases are created off the master branch, so merge any changes and push them to master. When making changes to master its typically better to submit a pull request rather than changing directly since that creates an issue to reference the discussion around the change.
 
 # Update milestone issues
 
 Each issue merged to master should be assigned to the release milestone.
 
-# Create the new release artifacts
-
-* Update the version number in build.xml
-* ant -Dtest.library.path=/path/to/native/lzo/libs clean test publish
-
-This does a clean build, runs test, and publishes the artifacts to the internal maven repo. The artifacts are not committed yet. Setting `test.library.path` ensures that lzo tests run.
-
 # Update documentation
+
 Update the following files for each release:
 
 * Readme.md - update documentation for major changes users should be aware of
 * Changes.md - update with specific changes in this release
 
-# Publish the release
-Push the release as a new branch, and send a pull request to make it live. Unless there's a very good reason someone else should merge the release, just to make sure everything looks good before it goes live.
+# Create the new release artifacts
 
-# Tag the release
-Github has a fancy feature that allows users to download a zip file for a given tag. This feature is used to allow users to download the sources for a given release. To tag release:
+```
+export LD_LIBRARY_PATH="/path/to/native/lzo/libs"
+mvn release:prepare && mvn release:perform
+```
 
-    $ git pull        # make sure you are the the release commit
-    $ git tag -a v2.2.1 -m 'version 2.2.1'
-    $ git tag         # make sure you don't have any of your personal tags
-    $ git push --tags # pushes the tags to origin
+Setting `LD_LIBRARY_PATH` ensures that lzo tests run. These commands take care of a laundry list of details:
 
-# Update the version to SNAPSHOT
-After releasing, bump the version number and add "-SNAPSHOT" so people building from trunk know they're not building an official release.
+1. Updates version strings in `pom.xml` files, dropping `-SNAPSHOT` suffixes.
+1. Creates commit in local git repo containing changes to `pom.xml` files.
+1. Creates release tag in local git repo naming the prior commit.
+1. Creates fresh clone of release tag and builds from scratch and runs all unit tests.
+1. Creates all release artifacts, including source and javadoc jars.
+1. Uploads release artifacts to new "staging" repository at [Sonatype OSS](https://oss.sonatype.org/).
+1. Updates version strings in `pom.xml` files, bumping versions and adding `-SNAPSHOT` suffixes.
+1. Creates another commit in local git repo with changes to `pom.xml` files.
+
+Note that both invocations of `mvn` will prompt you for your GPG password in order to sign the generated release artifacts.
+
+# Close staging repository and test release artifacts
+
+Once artifacts are uploaded to a new staging repository, the repository must be "closed" before it is made publicly accessible. Log in to [Sonatype OSS](https://oss.sonatype.org/), browse to `Staging Repositories` and check the box next to the new staging repo, then click the `Close` button in the toolbar at the top of the list.
+
+# Release the staging repository
+
+Once you have verified the release artifacts in the staging repository are good, "release" the staging repository via [Sonatype OSS](https://oss.sonatype.org/). The process is very similar to that described in the previous section; Log in, find the staging repo, select it and click `Release`.
+
+# Push commits and release tag to Github
+
+Push the commits and release tag generated earlier by invocations of `mvn release` to Github:
+
+```
+git push twitter master
+git push twitter <release-tag>
+```
+
+# Promote release artifacts from Sonatype OSS to Maven Central
+
+This should happen automatically after a few hours of releasing the staging repository on Sonatype OSS. If this doesn't happen, get in touch with Sonatype.
 
 # Announce the release on the mailing list
+
 Let people know about the release! Ping elephantbird-dev@googlegroups.com with an announcement about the release so people know to upgrade.
