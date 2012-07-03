@@ -39,18 +39,18 @@ Note that both invocations of `mvn` will prompt you for your GPG password in ord
 
 Once artifacts are uploaded to a new staging repository, the repository must be "closed" before it is made publicly accessible. Log in to [Sonatype OSS](https://oss.sonatype.org/), browse to `Staging Repositories` and check the box next to the new staging repo, then click the `Close` button in the toolbar at the top of the list.
 
-# Release the staging repository
-
-Once you have verified the release artifacts in the staging repository are good, "release" the staging repository via [Sonatype OSS](https://oss.sonatype.org/). The process is very similar to that described in the previous section; Log in, find the staging repo, select it and click `Release`.
-
 # Push commits and release tag to Github
 
-Push the commits and release tag generated earlier by invocations of `mvn release` to Github:
+Once you have verified the release artifacts in the staging repository are good, push the commits and release tag generated earlier by invocations of `mvn release` to Github:
 
 ```
 git push twitter master
 git push twitter <release-tag>
 ```
+
+# Release the staging repository
+
+Now "release" the staging repository via [Sonatype OSS](https://oss.sonatype.org/). The process is very similar to that described in earlier sections; Log in, find the staging repo, select it and click `Release`.
 
 # Promote release artifacts from Sonatype OSS to Maven Central
 
