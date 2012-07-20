@@ -15,6 +15,14 @@ Update the following files for each release:
 * Readme.md - update documentation for major changes users should be aware of
 * Changes.md - update with specific changes in this release
 
+# Ensure tests pass
+
+Make sure all the tests pass before publishing a new release. You need `libgplcompression` and `liblzo2` to run the LZO-related tests.
+
+```
+mvn clean package -Dtest.library.path=/path/to/hadoop-lzo/build/native/Mac_OS_X-x86_64-64/lib:/usr/local/lzo-2.06/lib
+```
+
 # Create the new release artifacts
 
 ```
