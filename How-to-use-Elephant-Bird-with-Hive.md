@@ -18,7 +18,7 @@ Hive creates an instance of the SerDe, and initializes it with properties you pr
 
 Elephant-Bird typically provides functionality of both input format and serde, reading bytes from disk, turning into a record's worth of bytes, and deserializing the bytes into an object of the correct type. To integrate with Hive in the least-intrusive way, Elephant-Bird was updated to include an input format that returns the raw record bytes instead of internally deserializing the record.
 
-An alternative implementation of Elephant-Bird support for Hive could be done at the SerDe layer, providing a SerDe that expects an already deserialized record. An issue with this approach is the HiveMetaStore does not store properties for input formats – only serde's. Adding metastore support for input format properties is certainly possible, but is a larger change for little benefit. For this reason we chose to add raw bytes support to Elephant-Bird so it "just works" with Hive.
+An alternative implementation of Elephant-Bird support for Hive could be done at the SerDe layer, providing a SerDe that expects an already deserialized record. An issue with this approach is the HiveMetaStore does not store properties for input formats – only serde's. Adding metastore support for input format properties is certainly possible, but is a larger change for little benefit. For this reason we chose to add raw bytes support to Elephant-Bird so it "just works" with Hive.
 
 # Example create table statement
 
@@ -40,6 +40,17 @@ You can create Hive tables as follows for your data stored by Elephant-Bird, and
         inputformat "com.twitter.elephantbird.mapred.input.DeprecatedRawMultiInputFormat"
         -- placeholder as we will not be writing to this table
         outputformat "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat";
+
+# Reading Protocol Buffers
+
+Elephant-Bird provides [ProtobufDeserializer](https://github.com/kevinweil/elephant-bird/blob/master/hive/src/main/java/com/twitter/elephantbird/hive/serde/ProtobufDeserializer.java) for reading records stored as serialized [protocol buffers](http://code.google.com/p/protobuf/). This deserializer expects `BytesWritable` records, making it suitable for use with a variety of input formats, such as [DeprecatedRawMultiInputFormat](https://github.com/kevinweil/elephant-bird/blob/master/core/src/main/java/com/twitter/elephantbird/mapred/input/DeprecatedRawMultiInputFormat.java), SequenceFile, and other file formats that store binary values.
+
+    create table users
+      row format serde "com.twitter.elephantbird.hive.serde.ProtobufDeserializer"
+      with serdeproperties (
+        "serialization.class"="com.example.proto.gen.Storage$User")
+      stored as
+        inputformat "com.twitter.elephantbird.mapred.input.DeprecatedRawMultiInputFormat";
 
 # Dynamic Schemas
 
