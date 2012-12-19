@@ -15,6 +15,13 @@ Update the following files for each release:
 * Readme.md - update documentation for major changes users should be aware of
 * Changes.md - update with specific changes in this release
 
+# Clean working directory
+
+Remove any project or release related files
+```
+git clean -fdx
+```
+
 # Ensure tests pass
 
 Make sure all the tests pass before publishing a new release. You need `libgplcompression` and `liblzo2` to run the LZO-related tests.
