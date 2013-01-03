@@ -62,4 +62,6 @@ public class TweetIndexInputFormat extends LuceneIndexInputFormat<TweetWritable>
   }
 }
 ```
-Now that you have a `LuceneIndexInputFormat`, it
+Now that you have a `LuceneIndexInputFormat`, it can be used in a map reduce job, but will require some configuration: 
+* You will have to call
+`LuceneIndexInputFormat.setQueries(List<String> queries, Configuration conf)` to set the list of queries that will be run over the indexes. These query strings are the ones that will be passed to `deserializeQuery` above, so you can use a query parser if you'd like as in the example, or you could serialize + deserialize your queries some other way.
