@@ -69,7 +69,7 @@ public class TweetIndexOutputFormat extends LuceneIndexOutputFormat<LongWritable
 Now that you have an OutputFormat, you can use it in a map reduce job. Make sure to call `LuceneIndexOutputFormat.setOutputPath(Job job, Path path)` to set where the index will be written to.
 
 ### Using pig to create indexes
-To use pig to create an index, you'll have to create a `PigLuceneIndexOutputFormat` which is a `LuceneIndexOutputFormat<NullWritable, Tuple>`
+To use pig to create an index, you'll have to create a `PigLuceneIndexOutputFormat` which is a `LuceneIndexOutputFormat<NullWritable, Tuple>`. 
 Here's our TweetIndexOutputFormat rewritten for use with pig:
 ```java
 package com.example;
