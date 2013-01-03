@@ -162,7 +162,7 @@ public class TweetIndexStorage extends LuceneIndexStorage {
 }
 ```
 
-Now we can use `TweetIndexStorage` from a pig script like this:
+Now you can use `TweetIndexStorage` from a pig script like this:
 ```
 data_to_index = load '/my/input' using SomeLoadFunc();
 store data_to_index into 'my/indexes/' using TweetIndexStorage();
