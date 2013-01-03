@@ -1,2 +1,65 @@
 For the general overview of Elephant-Bird-Lucene, see [Elephant Bird Lucene](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene)
 
+The first step is to create a `LuceneIndexInputFormat`. This is where you specify how your lucene indexes are searched and how the results are transformed into map reduce values.
+
+Here's an example that retrieves all the tweets that match the given queries from the indexes created on the [Creating Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene:-Creating-Indexes) page.
+
+```java
+package com.example;
+
+import java.io.IOException;
+
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Writable;
+import org.apache.hadoop.mapreduce.InputSplit;
+import org.apache.hadoop.mapreduce.RecordReader;
+import org.apache.hadoop.mapreduce.TaskAttemptContext;
+import org.apache.lucene.analysis.core.SimpleAnalyzer;
+import org.apache.lucene.document.Document;
+import org.apache.lucene.queryparser.classic.ParseException;
+import org.apache.lucene.queryparser.classic.QueryParser;
+import org.apache.lucene.search.Query;
+import org.apache.lucene.util.Version;
+
+import com.twitter.elephantbird.mapreduce.input.LuceneIndexCollectAllRecordReader;
+import com.twitter.elephantbird.mapreduce.input.LuceneIndexInputFormat;
+
+/**
+ * Retrieves all the hits from each index visited
+ */
+public class TweetIndexInputFormat extends LuceneIndexInputFormat<TweetWritable> {
+  private QueryParser parser = new QueryParser(Version.LUCENE_40,
+                                               TweetIndexOutputFormat.TWEET_TEXT_FIELD,
+                                               new SimpleAnalyzer(Version.LUCENE_40));
+
+  @Override
+  public RecordReader<IntWritable, TweetWritable> createRecordReader(InputSplit split, TaskAttemptContext context)
+      throws IOException, InterruptedException {
+
+    // LuceneIndexCollectAllRecordReader does some of the work for you if you want to collect every
+    // hit. However, if you want full control over searching, return a new LuceneIndexRecordReader
+    // which will provide you with a Query and a Searcher, and you can search however you'd like
+    return new LuceneIndexCollectAllRecordReader<TweetWritable>() {
+      // specify how to turn a serialized query into a Query object
+      @Override
+      protected Query deserializeQuery(String serializedString) throws IOException {
+        try {
+          return parser.parse(serializedString);
+        } catch (ParseException e) {
+          throw new IOException(e);
+        }
+      }
+
+      // specify how to turn a Document into a map reduce value
+      @Override
+      protected TweetWritable docToValue(Document document) {
+        TweetWritable tweet = new TweetWritable();
+        tweet.setText(document.get(TweetIndexOutputFormat.TWEET_TEXT_FIELD));
+        tweet.setUserId(Long.valueOf(document.get(TweetIndexOutputFormat.USER_ID_FIELD)));
+        return tweet;
+      }
+    };
+  }
+}
+```
+Now that you have a `LuceneIndexInputFormat`, it
