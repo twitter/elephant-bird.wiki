@@ -14,6 +14,7 @@ First create a class that extends `LuceneIndexOutputFormat`. This is where you s
 
 Here's an example:
 ```java
+package com.example;
 
 import java.io.IOException;
 
@@ -56,10 +57,21 @@ public class TweetIndexOutputFormat extends LuceneIndexOutputFormat<LongWritable
     return doc;
   }
 
-  // Provide an analyzer to use. If you don't want to use an analyzer (if your data is pre-tokenized perhaps) you can simply not override this method.
+  // Provide an analyzer to use. If you don't want to use an analyzer 
+  // (if your data is pre-tokenized perhaps) you can simply not override this method.
   @Override
   protected Analyzer newAnalyzer(Configuration conf) {
     return new SimpleAnalyzer(Version.LUCENE_40);
   }
 }
+```
+
+Now that you have an OutputFormat, you can use it in a map reduce job. Make sure to call `LuceneIndexOutputFormat.setOutputPath(Job job, Path path)` to set where the index will be written to.
+
+### Using pig to create indexes
+Once you've created a `LuceneIndexOutputFormat`, you can use `LuceneIndexStorage` to wrap it for use in pig. This can be done two ways. The first way is to use `LuceneIndexStorage` directly in a pig script:
+
+```pig
+data_to_index = load '/my/input' using PigStorage('\t');
+store data_to_index into 'my/indexes/' using LuceneIndexStorage('com.example.TweetIndexOutputFormat');
 ```
