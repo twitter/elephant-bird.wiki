@@ -1,4 +1,3 @@
-# Overview
 Elephant-Bird has two lucene modules:
 * `elephant-bird-lucene` which contains
 ** `LuceneIndexOutputFormat` for creating lucene indexes in HDFS from a MR job
