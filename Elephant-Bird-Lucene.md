@@ -130,9 +130,10 @@ public class TweetIndexOutputFormat extends LuceneIndexStorage.PigLuceneIndexOut
 Once you've created a `PigLuceneIndexOutputFormat`, you can use `LuceneIndexStorage` to wrap it for use in pig. This can be done two ways. The first way is to use `LuceneIndexStorage` directly in a pig script:
 
 ```
-data_to_index = load '/my/input' using PigStorage('\t');
+data_to_index = load '/my/input' using SomeLoadFunc();
 store data_to_index into 'my/indexes/' using LuceneIndexStorage('com.example.TweetIndexOutputFormat');
 ```
+One thing to note is that if data_to_index has the wrong schema this script will fail but only after loading all the input data.
 
 The second way to is to extend `LuceneIndexStorage` which has the benefit of adding some type safety and error checking to our StoreFunc:
 ```java
@@ -169,5 +170,11 @@ public class TweetIndexStorage extends LuceneIndexStorage {
     }
   }
 }
-
 ```
+
+Now we can use `TweetIndexStorage` from a pig script like this:
+```
+data_to_index = load '/my/input' using SomeLoadFunc();
+store data_to_index into 'my/indexes/' using TweetIndexStorage();
+```
+If data_to_index has the wrong schema this time, the pig client will report an error before even trying to launch the job.
