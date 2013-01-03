@@ -13,4 +13,4 @@ Elephant-Bird has two lucene modules:
 See [Creating Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene:-Creating-Indexes)
 
 # Querying Indexes
-See [Querying Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene-Querying-Indexes)
+See [Querying Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene:-Querying-Indexes)
