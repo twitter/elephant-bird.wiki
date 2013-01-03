@@ -10,7 +10,7 @@ Elephant-Bird has two lucene modules:
   * `LuceneIndexLoader` which wraps `LuceneIndexInputFormat`
 
 # Creating Indexes
-See [Creating Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene-Creating-Indexes)
+See [Creating Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene:-Creating-Indexes)
 
 # Querying Indexes
 See [Querying Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene-Querying-Indexes)
