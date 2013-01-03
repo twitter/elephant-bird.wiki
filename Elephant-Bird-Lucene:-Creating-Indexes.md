@@ -38,7 +38,7 @@ public class TweetIndexOutputFormat extends LuceneIndexOutputFormat<LongWritable
     doc.add(userIdField);
   }
 
-  // This is where we convert an MR key value pair into a lucene Document
+  // This is where you convert an MR key value pair into a lucene Document
   // This part is up to you, depending on how you want your data indexed / stored / tokenized / etc.
   @Override
   protected Document buildDocument(LongWritable userId, Text tweetText) throws IOException {
@@ -98,7 +98,7 @@ public class TweetIndexOutputFormat extends LuceneIndexStorage.PigLuceneIndexOut
     doc.add(userIdField);
   }
 
-  // This is where we convert an MR key value pair into a lucene Document
+  // This is where you convert an MR key value pair into a lucene Document
   // This part is up to you, depending on how you want your data indexed / stored / tokenized / etc.
   // Note that this time the value is a Tuple because we're extending PigLuceneIndexOutputFormat
   @Override
