@@ -1,4 +1,5 @@
-# Creating indexes
+For the general overview of Elephant-Bird-Lucene, see [Elephant Bird Lucene](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene)
+
 First create a class that extends `LuceneIndexOutputFormat`. This is where you set up how exactly your index is built, including which features of lucene to use. The primary functions of this class is to build a lucene Document from a given key + value and to provide an analyzer.
 
 Here's an example:
