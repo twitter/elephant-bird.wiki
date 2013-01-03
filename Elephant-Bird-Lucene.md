@@ -71,7 +71,41 @@ Now that you have an OutputFormat, you can use it in a map reduce job. Make sure
 ### Using pig to create indexes
 Once you've created a `LuceneIndexOutputFormat`, you can use `LuceneIndexStorage` to wrap it for use in pig. This can be done two ways. The first way is to use `LuceneIndexStorage` directly in a pig script:
 
-```pig
+```
 data_to_index = load '/my/input' using PigStorage('\t');
 store data_to_index into 'my/indexes/' using LuceneIndexStorage('com.example.TweetIndexOutputFormat');
+```
+
+The second way to is to extend `LuceneIndexStorage` which has the benefit of adding some type safety to your  StoreFunc:
+```java
+package com.example;
+
+import java.io.IOException;
+
+import org.apache.pig.ResourceSchema;
+import org.apache.pig.data.DataType;
+
+import com.twitter.elephantbird.pig.store.LuceneIndexStorage;
+
+public class TweetIndexStorage extends LuceneIndexStorage {
+
+  // Tell LuceneIndexStorage that we're wrapping a TweetIndexOutputFormat
+  public TweetIndexStorage() {
+    super(TweetIndexOutputFormat.class);
+  }
+
+  // Add some type safety so that trying to store a bad schema is caught client side
+  @Override
+  public void checkSchema(ResourceSchema s) throws IOException {
+    ResourceSchema.ResourceFieldSchema[] fields = s.getFields();
+    if (fields.length != 1) {
+      throw new IOException(TweetIndexOutputFormat.EXPECTED_TUPLE_SCHEMA_MESSAGE);
+    }
+
+    if (fields[0].getType() != DataType.BYTEARRAY) {
+      throw new IOException(TweetIndexOutputFormat.EXPECTED_TUPLE_SCHEMA_MESSAGE);
+    }
+  }
+}
+
 ```
