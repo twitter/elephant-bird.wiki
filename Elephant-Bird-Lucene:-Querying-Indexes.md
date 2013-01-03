@@ -65,3 +65,7 @@ public class TweetIndexInputFormat extends LuceneIndexInputFormat<TweetWritable>
 Now that you have a `LuceneIndexInputFormat`, it can be used in a map reduce job, but will require some configuration: 
 * You will have to call
 `LuceneIndexInputFormat.setQueries(List<String> queries, Configuration conf)` to set the list of queries that will be run over the indexes. These query strings are the ones that will be passed to `deserializeQuery` above, so you can use a query parser if you'd like as in the example, or you could serialize + deserialize your queries some other way.
+
+* You will have to call `LuceneIndexInputFormat.setInputPaths(List<Path> paths, Configuration conf)` to set which indexes to search. These paths will be searched recursively for directories containing lucene indexes. The default is to look for directories that look like the output of `LuceneIndexOutputFormat` (eg. directories that begin with 'index-') but you may override `getIndexDirPathFilter(Configuration conf)` to change that behavior.
+
+* You may call `LuceneIndexInputFormat.setMaxCombineSplitSizeBytes(long size, Configuration conf)` to control how many indexes are combined into a single split (and therefore a single mapper)
