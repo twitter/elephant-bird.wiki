@@ -179,6 +179,11 @@ public class TweetIndexLoader extends LuceneIndexLoader<TweetWritable> implement
   ... skipping other LoadMetadata methods ...
 }
 ```
-It's a good idea to make your loader implement `LoadMetadata` but not required. Now to use this in a pig script: 
+It's a good idea to make your loader implement `LoadMetadata` but not required. Now to use this in a pig script, there are two options. The first is to list the queries as pig string literals like this:
 ```
+tweets_of_interest = load '/my/indexes/' using TweetIndexLoader('--queries', '+twitter +lucene', '+java -coffee');
+```
+The second method is to put the queries in a local file, one per line:
+```
+tweets_of_interest = load '/my/indexes/' using TweetIndexLoader('--file', 'path/to/local/file.txt'); 
 ```
