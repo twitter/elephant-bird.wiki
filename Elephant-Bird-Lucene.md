@@ -9,6 +9,8 @@ Elephant-Bird has two lucene modules:
   * `LuceneIndexStorage` which wraps `LuceneIndexOutputFormat`
   * `LuceneIndexLoader` which wraps `LuceneIndexInputFormat`
 
+There are a lot more details in the javadocs, but you can find some examples below of creating + searching indexes.
+
 # Creating Indexes
 See [Creating Indexes](https://github.com/kevinweil/elephant-bird/wiki/Elephant-Bird-Lucene:-Creating-Indexes)
 
