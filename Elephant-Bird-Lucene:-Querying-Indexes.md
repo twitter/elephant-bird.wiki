@@ -62,6 +62,62 @@ public class TweetIndexInputFormat extends LuceneIndexInputFormat<TweetWritable>
   }
 }
 ```
+
+Here's an example of using a custom collector to carry out the search:
+
+```java
+  @Override
+  public RecordReader<IntWritable, TweetWritable>
+    createRecordReader(InputSplit split, TaskAttemptContext context) throws IOException, InterruptedException {
+    return new LuceneIndexRecordReader<TweetWritable>() {
+
+      @Override
+      protected Query deserializeQuery(String serializedString) throws IOException {
+        try {
+          return parser.parse(serializedString);
+        } catch (ParseException e) {
+          throw new IOException(e);
+        }
+      }
+
+      @Override
+      protected List<TweetWritable> search(IndexSearcher searcher, Query query) throws IOException {
+        MyCollector myCollector = new MyCollector();
+        searcher.search(query, myCollector);
+        return myCollector.getTweets();
+      }
+    };
+  }
+
+  private static class MyCollector extends Collector {
+
+    @Override
+    public void setScorer(Scorer scorer) throws IOException {
+     ...
+    }
+
+    @Override
+    public void collect(int doc) throws IOException {
+      ...
+    }
+
+    @Override
+    public void setNextReader(AtomicReaderContext context) throws IOException {
+      ...
+    }
+
+    @Override
+    public boolean acceptsDocsOutOfOrder() {
+      ...
+    }
+
+    public List<TweetWritable> getTweets() {
+      ...
+    }
+  }
+
+```
+
 Now that you have a `LuceneIndexInputFormat`, it can be used in a map reduce job, but will require some configuration: 
 * You will have to call
 `LuceneIndexInputFormat.setQueries(List<String> queries, Configuration conf)` to set the list of queries that will be run over the indexes. These query strings are the ones that will be passed to `deserializeQuery` above, so you can use a query parser if you'd like as in the example, or you could serialize + deserialize your queries some other way.
