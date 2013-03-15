@@ -27,6 +27,10 @@ git clean -fdx
 Make sure all the tests pass before publishing a new release. You need `libgplcompression` and `liblzo2` to run the LZO-related tests.
 
 ```
+# (optional) Specify which Java to build with; note "-target 1.6" is used even with newer Java versions
+export JAVA_HOME=/System/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home/
+# (optional) Protocol buffers 2.4.1 is required
+export PATH=/usr/local/protobuf-2.4.1/bin:$PATH
 mvn clean package -Dtest.library.path=/path/to/hadoop-lzo/build/native/Mac_OS_X-x86_64-64/lib:/usr/local/lzo-2.06/lib
 ```
 
