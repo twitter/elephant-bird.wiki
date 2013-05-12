@@ -3,6 +3,7 @@ Welcome to the elephant-bird wiki!
 Please see the [pages](https://github.com/kevinweil/elephant-bird/wiki/_pages) section for all documentation pages.
 
 * [Release Howto](Release-Howto)
+* [Build and Runtime Dependencies](Build-and-Runtime-Dependencies)
 * [Build errors](Build-errors)
 * [Elephant Bird Lucene](Elephant-Bird-Lucene)
 * [Elephant Bird Lucene: Creating Indexes](Elephant-Bird-Lucene:-Creating-Indexes)
