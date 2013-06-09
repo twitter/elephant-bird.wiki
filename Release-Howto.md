@@ -58,7 +58,7 @@ Note that both invocations of `mvn` will prompt you for your GPG password in ord
 
 Once artifacts are uploaded to a new staging repository, the repository must be "closed" before it is made publicly accessible. Log in to [Sonatype OSS](https://oss.sonatype.org/), browse to `Staging Repositories` and check the box next to the new staging repo, then click the `Close` button in the toolbar at the top of the list.
 
-Sonatype repository id looks like `comtwitter-1013`, the artifacts are visible externally at `https://oss.sonatype.org/content/repositories/comtwitter-1013/`. Test the dependency a with an existing project. E.g. for `ivy`, you add 'sonatype-staging' in `ivysetttings.xml`:
+Sonatype repository id looks like `comtwitter-1013`, the artifacts are visible externally at `https://oss.sonatype.org/content/repositories/comtwitter-1013/`. Test the dependency a with an existing project. E.g. for `ivy`, you can add 'sonatype-staging' in `ivysetttings.xml`:
 ```      
     <ibiblio name="sonatype-staging" m2compatible="true"
           root="https://oss.sonatype.org/content/repositories/comtwitter-1013/"/>
