@@ -11,4 +11,3 @@ Please see the [pages](https://github.com/kevinweil/elephant-bird/wiki/_pages) s
 * [Hadoop 2.x Support](wiki/Hadoop-2.x-Support)
 * [How to use Elephant Bird with Hive](wiki/How-to-use-Elephant-Bird-with-Hive)
 * [How to use with cascalog](wiki/How-to-use-with-cascalog)
-.
