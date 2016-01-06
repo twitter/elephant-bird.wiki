@@ -22,6 +22,23 @@ Remove any project or release related files
 git clean -fdx
 ```
 
+# Running with vagrant
+
+With the new release script in place the easiest way to do a release is with a vagrant ubuntu/debian box
+```
+vagrant init debian/contrib-jessie64
+vagrant up --provider virtualbox
+rsync -aP -e 'ssh -p 2222' ~/.m2 vagrant@localhost: # Copy up your local maven repo cache, and maven creds to bootstrap the vagrant (password should be vagrant)
+rsync -aP -e 'ssh -p 2222' ~/.gnupg vagrant@localhost: # Copy up the gpg keyring
+vagrant ssh -- -A # Ssh in with forwarding of agent
+  sudo apt-get install -qq openjdk-7-jdk
+  export /usr/lib/jvm/java-7-openjdk-amd64
+  git clone git@github.com:twitter/elephant-bird.git
+  cd elephantbird && ./release.sh -c release -r NEXT_VERSION
+
+Once done:
+vagrant destroy # cleans up/deletes the vm
+
 # Ensure tests pass
 
 Make sure all the tests pass before publishing a new release. You need `libgplcompression` and `liblzo2` to run the LZO-related tests.
