@@ -36,10 +36,11 @@ vagrant ssh -- -A # Ssh in with forwarding of agent
   export /usr/lib/jvm/java-7-openjdk-amd64
   git clone git@github.com:twitter/elephant-bird.git
   cd elephantbird && ./release.sh -c release -r NEXT_VERSION
-
+```
 Once done:
+```
 vagrant destroy # cleans up/deletes the vm
-
+```
 # Ensure tests pass
 
 Make sure all the tests pass before publishing a new release. You need `libgplcompression` and `liblzo2` to run the LZO-related tests.
