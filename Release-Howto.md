@@ -41,6 +41,9 @@ Once done:
 ```
 vagrant destroy # cleans up/deletes the vm
 ```
+To avoid repeatedly entering the gpg passphrase, see:
+http://unix.stackexchange.com/questions/46960/how-to-configure-gpg-to-enter-passphrase-only-once-per-session
+
 # Ensure tests pass
 
 Make sure all the tests pass before publishing a new release. You need `libgplcompression` and `liblzo2` to run the LZO-related tests.
