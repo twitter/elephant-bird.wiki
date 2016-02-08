@@ -30,6 +30,7 @@ vagrant init debian/contrib-jessie64
 vagrant up --provider virtualbox
 rsync -aP -e 'ssh -p 2222' ~/.m2 vagrant@localhost: # Copy up your local maven repo cache, and maven creds to bootstrap the vagrant (password should be vagrant)
 rsync -aP -e 'ssh -p 2222' ~/.gnupg vagrant@localhost: # Copy up the gpg keyring
+rsync -aP -e 'ssh -p 2222' ~/.gitconfig vagrant@localhost: # Copy up the gitconfig (username/email)
 vagrant ssh -- -A # Ssh in with forwarding of agent
   sudo apt-get install -qq openjdk-7-jdk
   export /usr/lib/jvm/java-7-openjdk-amd64
